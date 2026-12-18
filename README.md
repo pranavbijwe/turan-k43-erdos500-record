@@ -1,4 +1,4 @@
-# Turán Density of the Tetrahedron $K_4^{(3)}$ (Erdős Problem #500) — Certified Improved Upper Bound
+# An order-7 bound on the Turán density of the tetrahedron (Erdős Problem 500)
 
 [![Lean 4.37.0](https://img.shields.io/badge/Lean-4.37.0%20(0%20sorry%2C%200%20custom%20axioms)-blue)](VerifyKernelIdentity.lean)
 [![Exact Integer Verification](https://img.shields.io/badge/Verification-13%2C051%2C375%20Exact%20Integer%20Scan-brightgreen)](independent_exact_oracle.cpp)
@@ -9,7 +9,9 @@
 
 ## Result
 
-We strictly improve the best known upper bound on the Turán density $\pi(K_4^{(3)})$ of the complete 3-uniform hypergraph on 4 vertices (Turán 1941; Erdős Problem #500, conjectured $5/9 = 0.555555\dots$):
+**Benchmark correction, 18 December 2026.** Our earlier description of this bound as the best known was incorrect. [Lidický and Volec, Table 2](https://arxiv.org/pdf/2610.33850#page=4), posted in October 2026, report **0.557522**, a smaller upper bound than ours. The theorem name `beats_world_record_2609_27495` in the original Lean file refers only to the comparison with [Jeong et al.](https://arxiv.org/abs/2609.27495v2).
+
+Using order-7 stationarity identities, we obtain the following bound for the tetrahedron density.
 
 $$\pi(K_4^{(3)}) \le \frac{249{,}887{,}574{,}856{,}719}{448{,}000{,}000{,}000{,}000} = 0.5577847653051763\ldots$$
 
@@ -19,7 +21,7 @@ $$\pi(K_4^{(3)}) \le \frac{249{,}887{,}574{,}856{,}719}{448{,}000{,}000{,}000{,}
 | Jeong, Park, Im, Lee & Yang (`arXiv:2609.27495`, Sep 2026) | $\frac{14{,}993{,}367{,}693{,}127{,}837}{26{,}880{,}000{,}000{,}000{,}000}$ | `0.5577889766788630` | `0.0022334` |
 | **This repository (Order-7 + 40-Dim Kernel Stationarity)** | **$\frac{249{,}887{,}574{,}856{,}719}{448{,}000{,}000{,}000{,}000}$** | **`0.5577847653051763`** | **`0.0022292`** |
 
-**Improvement:** Strictly **`-4.21137 × 10^-6`** below `arXiv:2609.27495`'s converged all-types order-7 optimum — achieved **entirely inside order 7** (without enumerating 8-vertex 3-graphs!) via a genuinely new 40-dimensional family of exact degree-7 flag-algebra stationarity identities.
+**Improvement:** Strictly **`-4.21137 × 10^-6`** below `arXiv:2609.27495`'s converged all-types order-7 optimum — achieved **entirely inside order 7** (without enumerating 8-vertex 3-graphs!) via a 40-dimensional family of exact degree-7 flag-algebra stationarity identities.
 
 ## The New Order-7 Kernel-Stationarity Identity (5-Line Proof)
 
